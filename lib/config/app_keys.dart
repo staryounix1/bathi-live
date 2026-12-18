@@ -6,7 +6,7 @@ class AppKeys {
   AppKeys._();
 
   /// معرّف التطبيق (AppID) الخاص بشركتك.
-  static const int zegoAppId = 0;
+  static const int zegoAppId = 1662006448;
 
   /// مفتاح التطبيق (AppSign) الخاص بشركتك.
   static const String zegoAppSign = '';
