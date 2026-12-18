@@ -1,0 +1,5 @@
+-keep class im.zego.** { *; }
+-keep interface im.zego.** { *; }
+-dontwarn im.zego.**
+-keep class com.flutter.logs.** { *; }
+-dontwarn com.flutter.logs.**
