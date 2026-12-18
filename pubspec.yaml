@@ -17,6 +17,20 @@ dependencies:
   zego_uikit_prebuilt_live_streaming: ^3.15.8
   zego_uikit_signaling_plugin: ^2.8.23
 
+dependency_overrides:
+  zego_zim:
+    path: third_party/zego_zim
+  zego_express_engine_for_uikit:
+    path: third_party/zego_express_engine_for_uikit
+  zego_uikit:
+    path: third_party/zego_uikit
+  zego_uikit_prebuilt_live_streaming:
+    path: third_party/zego_uikit_prebuilt_live_streaming
+  zego_uikit_signaling_plugin:
+    path: third_party/zego_uikit_signaling_plugin
+  zego_zpns:
+    path: third_party/zego_zpns
+
 dev_dependencies:
   flutter_test:
     sdk: flutter

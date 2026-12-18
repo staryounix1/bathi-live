@@ -6,7 +6,7 @@ plugins {
 
 android {
     namespace = "com.bathi.bathi_live"
-    compileSdk = flutter.compileSdkVersion
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {

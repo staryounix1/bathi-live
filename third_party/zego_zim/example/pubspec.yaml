@@ -1,0 +1,128 @@
+name: zego_zim_example
+description: Demonstrates how to use the zego_zim plugin.
+
+# The following line prevents the package from being accidentally published to
+# pub.dev using `flutter pub publish`. This is preferred for private packages.
+publish_to: 'none' # Remove this line if you wish to publish to pub.dev
+
+environment:
+  sdk: ">=3.7.0 <4.0.0"
+
+# Dependencies specify other packages that your package needs in order to work.
+# To automatically upgrade your package dependencies to the latest versions
+# consider running `flutter pub upgrade --major-versions`. Alternatively,
+# dependencies can be manually updated by changing the version numbers below to
+# the latest version available on pub.dev. To see which dependencies have newer
+# versions available, run `flutter pub outdated`.
+dependencies:
+  flutter:
+    sdk: flutter
+
+  zego_zim:
+    # When depending on this package from a real application you should use:
+    #   zego_zim: ^x.y.z
+    # See https://dart.dev/tools/pub/dependencies#version-constraints
+    # The example app is bundled with the plugin so we use a path dependency on
+    # the parent directory to use the current plugin's version.
+    path: ../
+  zego_zpns: ^2.8.1
+
+  # The following adds the Cupertino Icons font to your application.
+  # Use with the CupertinoIcons class for iOS style icons.
+  shared_preferences: ^2.5.3
+  cupertino_icons: ^1.0.2
+  date_format: ^2.0.7
+  badges: ^2.0.3
+  provider: ^6.0.3
+  path_provider: ^2.0.11
+  faker: 2.1.0
+  random_avatar: 0.0.8
+  intl: 0.18.1
+  #用于左滑会话展示菜单
+  flutter_slidable: ^4.0.1
+  window_manager: 0.5.1
+  image_picker: ^0.8.6
+  tray_manager: 0.5.1
+  file_picker: ^10.3.3
+  emoji_picker_flutter: ^4.3.0
+  flutter_easyrefresh: ^2.2.1
+  photo_view: ^0.14.0
+  video_player: ^2.4.7
+  video_thumbnail: ^0.5.3
+  universal_io: ^2.2.2
+  flutter_emoji: 2.4.0
+  # MVVM 脚手架
+  flutter_riverpod: ^2.6.1
+  flutter_svg: ^2.0.7
+  tuple: ^2.0.0
+  pull_to_refresh: ^2.0.0
+  # 桌面端截图 + 读取剪贴板里的图片（Flutter 自带的 Clipboard 只支持文本，
+  # 也没法从 Dart 侧抓取系统屏幕，这两件事都必须靠插件）
+  screen_capturer: ^0.2.3
+dev_dependencies:
+  flutter_launcher_icons: ^0.13.1
+  flutter_test:
+    sdk: flutter
+  flutter_driver:
+    sdk: flutter
+  integration_test:
+    sdk: flutter
+  test: any
+  # The "flutter_lints" package below contains a set of recommended lints to
+  # encourage good coding practices. The lint set provided by the package is
+  # activated in the `analysis_options.yaml` file located at the root of your
+  # package. See that file for information about deactivating specific lint
+  # rules and activating additional ones.
+  flutter_lints: ^1.0.0
+flutter_icons:
+    android: false
+    ios: false
+    windows:
+        generate: false
+    macos:
+        generate: true
+    image_path: "lib/images/app_icon_macos.png"
+
+# For information on the generic Dart part of this file, see the
+# following page: https://dart.dev/tools/pub/pubspec
+
+# The following section is specific to Flutter packages.
+flutter:
+
+  # The following line ensures that the Material Icons font is
+  # included with your application, so that you can use the icons in
+  # the material Icons class.
+  uses-material-design: true
+
+  # To add assets to your application, add an assets section, like this:
+  assets:
+    - lib/images/liaotian.png
+    - lib/images/tray_icon.png
+    - lib/images/tray_icon.ico
+  #   - images/a_dot_ham.jpeg
+
+  # An image asset can refer to one or more resolution-specific "variants", see
+  # https://flutter.dev/assets-and-images/#resolution-aware.
+
+  # For details regarding adding assets from package dependencies, see
+  # https://flutter.dev/assets-and-images/#from-packages
+
+  # To add custom fonts to your application, add a fonts section here,
+  # in this "flutter" section. Each entry in this list should have a
+  # "family" key with the font family name, and a "fonts" key with a
+  # list giving the asset and other descriptors for the font. For
+  # example:
+  # fonts:
+  #   - family: Schyler
+  #     fonts:
+  #       - asset: fonts/Schyler-Regular.ttf
+  #       - asset: fonts/Schyler-Italic.ttf
+  #         style: italic
+  #   - family: Trajan Pro
+  #     fonts:
+  #       - asset: fonts/TrajanPro.ttf
+  #       - asset: fonts/TrajanPro_Bold.ttf
+  #         weight: 700
+  #
+  # For details regarding fonts from package dependencies,
+  # see https://flutter.dev/custom-fonts/#from-packages

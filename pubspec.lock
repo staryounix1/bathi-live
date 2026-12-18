@@ -1059,12 +1059,11 @@ packages:
     source: hosted
     version: "1.0.0+6"
   zego_express_engine_for_uikit:
-    dependency: transitive
+    dependency: "direct overridden"
     description:
-      name: zego_express_engine_for_uikit
-      sha256: "26c10929d5bd899da01fb71356afb6f75106a0c121355a2e9af9cbe1fa9878bc"
-      url: "https://pub.dev"
-    source: hosted
+      path: "third_party/zego_express_engine_for_uikit"
+      relative: true
+    source: path
     version: "3.25.0+1"
   zego_plugin_adapter:
     dependency: transitive
@@ -1077,42 +1076,37 @@ packages:
   zego_uikit:
     dependency: "direct main"
     description:
-      name: zego_uikit
-      sha256: c27764dab53cc9428d178828ddbd2042dd852e7a264a9ff348bc04d396fd5ad2
-      url: "https://pub.dev"
-    source: hosted
+      path: "third_party/zego_uikit"
+      relative: true
+    source: path
     version: "2.29.4"
   zego_uikit_prebuilt_live_streaming:
     dependency: "direct main"
     description:
-      name: zego_uikit_prebuilt_live_streaming
-      sha256: ec4ad2c7bc79f509f4f041c752c4a6bc8a6d18a99a3d29d2b4ac2a3b2923374e
-      url: "https://pub.dev"
-    source: hosted
+      path: "third_party/zego_uikit_prebuilt_live_streaming"
+      relative: true
+    source: path
     version: "3.15.8"
   zego_uikit_signaling_plugin:
     dependency: "direct main"
     description:
-      name: zego_uikit_signaling_plugin
-      sha256: f0a12e9e10c9dd76d5abcba82434b2c1c56ac9f2fd053ffc0726a620f6365894
-      url: "https://pub.dev"
-    source: hosted
+      path: "third_party/zego_uikit_signaling_plugin"
+      relative: true
+    source: path
     version: "2.8.23"
   zego_zim:
-    dependency: transitive
+    dependency: "direct overridden"
     description:
-      name: zego_zim
-      sha256: "70913cf39a10b3d086d2a2232180c25a93c87a0dceb21a39ecd40ffb2ea4584e"
-      url: "https://pub.dev"
-    source: hosted
+      path: "third_party/zego_zim"
+      relative: true
+    source: path
     version: "3.3.0+2"
   zego_zpns:
-    dependency: transitive
+    dependency: "direct overridden"
     description:
-      name: zego_zpns
-      sha256: "8a2387067c9cd11e98cf8d6adf4e6ca9cbc9bd5175adde24426b736d71607abb"
-      url: "https://pub.dev"
-    source: hosted
+      path: "third_party/zego_zpns"
+      relative: true
+    source: path
     version: "2.8.1"
 sdks:
   dart: ">=3.14.3 <4.0.0"

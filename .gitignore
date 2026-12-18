@@ -43,6 +43,8 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+/android/build/
+/third_party/*/android/libs/
 
 # Widget Preview related
 .widget_preview/
