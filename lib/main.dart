@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:zego_uikit/zego_uikit.dart';
 import 'package:zego_uikit_prebuilt_live_streaming/zego_uikit_prebuilt_live_streaming.dart';
 
 import 'screens/splash_screen.dart';
@@ -9,7 +8,6 @@ final GlobalKey<NavigatorState> _navigatorKey = GlobalKey<NavigatorState>();
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  ZegoUIKit().initLog();
   runApp(const BathiApp());
 }
 
