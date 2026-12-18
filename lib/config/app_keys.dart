@@ -9,7 +9,7 @@ class AppKeys {
   static const int zegoAppId = 1662006448;
 
   /// مفتاح التطبيق (AppSign) الخاص بشركتك.
-  static const String zegoAppSign = '';
+  static const String zegoAppSign = String.fromEnvironment('ZEGO_APP_SIGN');
 
   /// مفتاح الخادم (Server Secret) — للخادم فقط، لا يُستخدم داخل التطبيق.
   static const String zegoServerSecret = '';
