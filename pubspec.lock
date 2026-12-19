@@ -558,7 +558,7 @@ packages:
     source: hosted
     version: "1.9.1"
   path_provider:
-    dependency: transitive
+    dependency: "direct main"
     description:
       name: path_provider
       sha256: "0c96a414722bb63f2aa059adef62ff675bb019630b02d45813aedd09669fd413"
@@ -718,7 +718,7 @@ packages:
     source: hosted
     version: "0.28.0"
   share_plus:
-    dependency: transitive
+    dependency: "direct main"
     description:
       name: share_plus
       sha256: db40767f130189d53f3ae8a6393c217ff4a492da1baff718a9873679c0c00224
@@ -1059,7 +1059,7 @@ packages:
     source: hosted
     version: "1.0.0+6"
   zego_express_engine_for_uikit:
-    dependency: "direct overridden"
+    dependency: "direct main"
     description:
       path: "third_party/zego_express_engine_for_uikit"
       relative: true

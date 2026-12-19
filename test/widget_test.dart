@@ -1,3 +1,6 @@
+import 'dart:io';
+
+import 'package:bathi_live/data/recording_store.dart';
 import 'package:bathi_live/screens/home_shell.dart';
 import 'package:bathi_live/theme/app_theme.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -136,6 +139,37 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('إعدادات المنصة'), findsOneWidget);
     expect(find.byType(Switch), findsNWidgets(4));
+
+    await tester.tap(find.widgetWithText(Tab, 'التسجيلات'));
+    await tester.pumpAndSettle();
+    expect(find.text('أرشيف التسجيلات'), findsOneWidget);
+    expect(find.text('الحجم الكلي'), findsOneWidget);
+  });
+
+  test('أرشيف التسجيلات يحفظ الملفات في مجلد خاص ويستعيدها ويحذفها', () async {
+    final base = await Directory.systemTemp.createTemp('bathi_rec_test_');
+    addTearDown(() async {
+      RecordingStore.recordings.value = [];
+      RecordingStore.directoryOverride = null;
+      if (await base.exists()) await base.delete(recursive: true);
+    });
+    RecordingStore.directoryOverride = base;
+    final folder = Directory('${base.path}/${RecordingStore.folderName}');
+    await folder.create(recursive: true);
+    final file = File('${folder.path}/live_room42_20261219_120000.mp4');
+    await file.writeAsBytes(List<int>.filled(2048, 7));
+
+    await RecordingStore.init(force: true);
+    expect(RecordingStore.recordings.value.length, 1);
+    final saved = RecordingStore.recordings.value.first;
+    expect(saved.liveId, 'room42');
+    expect(saved.sizeBytes, 2048);
+    expect(saved.status.name, 'completed');
+    expect(await File('${folder.path}/index.json').exists(), isTrue);
+
+    await RecordingStore.deleteRecording(saved.id);
+    expect(RecordingStore.recordings.value, isEmpty);
+    expect(await file.exists(), isFalse);
   });
 
   testWidgets('الاستكشاف يدعم البحث والتصفية', (tester) async {

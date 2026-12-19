@@ -1,7 +1,7 @@
 name: bathi_live
 description: "بثّي — تطبيق بث مباشر متكامل مبني بـ Flutter وZEGOCLOUD."
 publish_to: 'none'
-version: 1.0.4+5
+version: 1.0.5+6
 
 environment:
   sdk: ^3.14.3
@@ -13,6 +13,9 @@ dependencies:
     sdk: flutter
   material_ui: ^1.14.0
   cupertino_icons: ^1.0.8
+  path_provider: ^2.1.7
+  share_plus: ^13.3.1
+  zego_express_engine_for_uikit: ^3.25.0+1
   zego_uikit: ^2.29.4
   zego_uikit_prebuilt_live_streaming: ^3.15.8
   zego_uikit_signaling_plugin: ^2.8.23

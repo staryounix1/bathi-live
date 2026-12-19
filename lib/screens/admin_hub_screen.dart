@@ -5,6 +5,7 @@ import 'admin/balance_section.dart';
 import 'admin/gifts_section.dart';
 import 'admin/management_section.dart';
 import 'admin/matching_section.dart';
+import 'admin/recordings_section.dart';
 import 'admin/users_section.dart';
 
 class AdminHubScreen extends StatelessWidget {
@@ -16,6 +17,7 @@ class AdminHubScreen extends StatelessWidget {
     'الهدايا',
     'المطابقة',
     'الإدارة',
+    'التسجيلات',
   ];
 
   @override
@@ -132,6 +134,7 @@ class AdminHubScreen extends StatelessWidget {
                     GiftsSection(),
                     MatchingSection(),
                     ManagementSection(),
+                    RecordingsSection(),
                   ],
                 ),
               ),
