@@ -5,6 +5,7 @@ import 'package:zego_uikit_prebuilt_live_streaming/zego_uikit_prebuilt_live_stre
 import 'package:zego_uikit_signaling_plugin/zego_uikit_signaling_plugin.dart';
 
 import '../config/app_keys.dart';
+import '../data/cloud_recording_service.dart';
 import '../data/recording_store.dart';
 import '../models/recording_models.dart';
 
@@ -40,16 +41,19 @@ class _LivePageState extends State<LivePage> {
   @override
   void initState() {
     super.initState();
-    if (widget.isHost && AppKeys.isZegoConfigured) {
+    if (widget.isHost) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted) return;
-        unawaited(
-          RecordingStore.startRecording(
-            liveId: widget.liveId,
-            hostId: widget.userId,
-            hostName: widget.userName,
-          ),
-        );
+        if (AppKeys.isZegoConfigured) {
+          unawaited(
+            RecordingStore.startRecording(
+              liveId: widget.liveId,
+              hostId: widget.userId,
+              hostName: widget.userName,
+            ),
+          );
+        }
+        unawaited(CloudRecordingService.startForRoom(roomId: widget.liveId));
       });
     }
   }
@@ -58,6 +62,7 @@ class _LivePageState extends State<LivePage> {
   void dispose() {
     if (widget.isHost) {
       unawaited(RecordingStore.stopRecording());
+      unawaited(CloudRecordingService.stopForRoom(widget.liveId));
     }
     super.dispose();
   }
