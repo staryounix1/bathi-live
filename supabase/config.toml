@@ -1,0 +1,4 @@
+project_id = "fihhbimvfsgzfxzoifzv"
+
+[functions.zego-recording]
+verify_jwt = false

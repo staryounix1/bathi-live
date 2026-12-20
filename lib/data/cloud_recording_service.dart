@@ -2,18 +2,16 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import '../config/supabase_config.dart';
+
 /// يستدعي دالة الخادم التي توقّع طلبات التسجيل السحابي عبر Server Secret.
 /// لا يُخزَّن Server Secret في التطبيق إطلاقاً.
 class CloudRecordingService {
   CloudRecordingService._();
 
-  static const String _urlDefine = String.fromEnvironment(
-    'CLOUD_RECORDING_URL',
-  );
   static const String _keyDefine = String.fromEnvironment(
     'CLOUD_RECORDING_KEY',
   );
-  static const String _anonDefine = String.fromEnvironment('SUPABASE_ANON_KEY');
 
   static String? debugUrlOverride;
   static String? debugKeyOverride;
@@ -21,16 +19,18 @@ class CloudRecordingService {
 
   static final Map<String, String> _tasks = {};
 
-  static String get endpoint => debugUrlOverride ?? _urlDefine;
+  static String get endpoint =>
+      debugUrlOverride ?? SupabaseConfig.recordingFunctionUrl;
   static String get appKey => debugKeyOverride ?? _keyDefine;
-  static String get anonKey => debugAnonKeyOverride ?? _anonDefine;
+  static String get anonKey =>
+      debugAnonKeyOverride ?? SupabaseConfig.publishableKey;
 
-  static bool get isEnabled => endpoint.isNotEmpty && appKey.isNotEmpty;
+  static bool get isEnabled =>
+      endpoint.isNotEmpty && appKey.isNotEmpty && anonKey.isNotEmpty;
 
   static Future<Map<String, dynamic>?> _post(Map<String, dynamic> body) async {
     if (!isEnabled) return null;
-    final client = HttpClient()
-      ..connectionTimeout = const Duration(seconds: 8);
+    final client = HttpClient()..connectionTimeout = const Duration(seconds: 8);
     try {
       final request = await client
           .postUrl(Uri.parse(endpoint))
